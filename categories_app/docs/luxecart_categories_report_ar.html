@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>تقرير ترقية الكاتيجوريز لهوية LuxeCart</title>
+<style>
+  @page { size: A4; margin: 15mm 13mm 16mm 13mm; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: 'Noto Naskh Arabic', 'Noto Sans Arabic', 'DejaVu Sans', sans-serif;
+         direction: rtl; text-align: right; font-size: 10.8pt; line-height: 1.8; color: #1C1C18; }
+  h1 { font-size: 21pt; color: #10203A; margin: 0 0 4px; line-height: 1.35; }
+  .sub { color: #44474D; font-size: 10.5pt; margin-bottom: 2px; }
+  .meta { color: #75777E; font-size: 9.3pt; }
+  .rule { height: 4px; background: #C8A24A; border-radius: 3px; margin: 10px 0 16px; }
+  h2 { font-size: 14pt; color: #10203A; margin: 20px 0 8px; padding-right: 10px;
+        border-right: 5px solid #C8A24A; }
+  h3 { font-size: 11.2pt; color: #5D411F; margin: 12px 0 4px; }
+  p { margin: 6px 0; }
+  ul, ol { margin: 6px 18px 6px 0; padding: 0; }
+  li { margin: 3px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 9.3pt; margin: 8px 0 12px; table-layout: fixed; }
+  th { background: #F1EDE7; color: #10203A; font-weight: 700; }
+  th, td { border: 1px solid #C5C6CE; padding: 5px 7px; vertical-align: top;
+           overflow-wrap: anywhere; word-break: break-word; }
+  td.code { font-family: 'DejaVu Sans Mono', monospace; direction: ltr; text-align: left; font-size: 8.4pt; }
+  pre { font-family: 'DejaVu Sans Mono', monospace; direction: ltr; text-align: left;
+         background: #F7F3ED; border: 1px solid #C5C6CE; border-radius: 6px;
+         padding: 8px 10px; font-size: 8.2pt; line-height: 1.5; white-space: pre-wrap; }
+  figure { margin: 8px 0 12px; break-inside: avoid; }
+  figure img { display: block; height: 104mm; width: auto; margin: 0 auto;
+                border: 1px solid #C5C6CE; border-radius: 10px; }
+  figcaption { text-align: center; font-size: 8.8pt; color: #75777E; margin-top: 4px; }
+  .ok { color: #1B6B45; font-weight: 700; }
+  .box { background: #FDF9F3; border: 1px solid #C5C6CE; border-right: 4px solid #C8A24A;
+          border-radius: 8px; padding: 8px 12px; margin: 10px 0; font-size: 9.8pt; }
+  .sw { display: inline-block; width: 11px; height: 11px; border-radius: 3px;
+         border: 1px solid #C5C6CE; vertical-align: -1px; margin-left: 5px; }
+  .pagebreak { break-before: page; }
+</style>
+</head>
+<body>
+
+<h1>ترقية شاشة الأقسام لهوية LuxeCart</h1>
+<div class="sub">Member 3 — Categories · مشروع LuxeCart E-Commerce · Creativa</div>
+<div class="meta">نسخة محدّثة من نفس المشروع السابق — 29 ديسمبر 2026</div>
+<div class="rule"></div>
+
+<h2>١. اللي فحصته في GitHub وفي ملف الستيتش</h2>
+<p>فتحت ريبو الفريق <span dir="ltr">mennaeldamsisy7-oss/LuxeCart-E-Commerce-Mobile-App-</span> على فرع <span dir="ltr">main</span>، ونزّلت ملف الستيتش اللي جواه وفكّيته.</p>
+<h3>الريبو</h3>
+<ul>
+  <li>الريبو عام، اتعمل ٢٧ ديسمبر، واللغة الأساسية Dart، وفيه ٢ contributors.</li>
+  <li>إجمالي ٢٦ عنصر بس جوه الريبو: README سطر واحد، ومجلد <span dir="ltr">auth_app</span> (شغل Member 1)، وملف الستيتش.</li>
+  <li><span dir="ltr">auth_app</span> فيه: splash، onboarding، login، register، verify، و<span dir="ltr">auth_repository</span>، و<span dir="ltr">session_storage</span> (تخزين آمن للتوكن + SharedPreferences)، و<span dir="ltr">api_error</span>، وcubit، وwidgets، وpubspec خاص بيه (dio + flutter_bloc + flutter_secure_storage + shared_preferences).</li>
+  <li><b>مفيش هوم سكرين لـMember 2 في الريبو.</b> الموجود ملف <span dir="ltr">home_placeholder.dart</span> مكتوب فيه «You're logged in successfully» وزرار Log out، والـREADME نفسه بيقول «Plug in the real Home screen: change Routes.home».</li>
+  <li>كمان مفيش ثيم مشترك، ولا ملف ألوان، ولا bottom navigation مشترك، ولا مجلد categories. يعني كل عضو بيرفع الموديول بتاعه في مجلد باسمه، والتطبيق المجمّع لسه مش موجود.</li>
+  <li>ثيم Member 1 الحالي: <span dir="ltr">colorSchemeSeed: Color(0xFF0B6E69)</span> — تركواز، وده بيخالف هوية LuxeCart، فمعتمدتش عليه.</li>
+</ul>
+<h3>ملف الستيتش</h3>
+<ul>
+  <li>الملف نزل وفكّ عادي (٣.٥ كيلوبايت)، وجواه ملف واحد بس: <span dir="ltr">luxecart_design_system.md</span> (٩ كيلوبايت).</li>
+  <li>فيه جدول ألوان كامل (لايت ودارك)، وجدول خطوط بالمقاسات، ومقاسات الحواف والمسافات، والحركة، وشكل الكومبوننتس.</li>
+  <li>الملف بيشاور على ملفات <span dir="ltr">components/*.html</span> (button, card, chip, searchbar, typography) ودي <b>مش موجودة جوه الـzip</b>، فالكومبوننتس اتبنت من جدول التوكنز مش من كود جاهز.</li>
+</ul>
+
+<h2>٢. الألوان والخطوط اللي استخرجتها بالكود</h2>
+<p>كل القيم دي منقولة حرفيًا من ملف الستيتش، ومفيش لون واحد مخترع:</p>
+<table>
+  <tr><th style="width:32%">التوكن</th><th style="width:22%">الكود</th><th>بيتستخدم في إيه</th></tr>
+  <tr><td><span class="sw" style="background:#10203A"></span>Midnight Navy</td><td class="code">#10203A</td><td>العناوين، الأزرار الأساسية، التاب النشط، الأسعار</td></tr>
+  <tr><td><span class="sw" style="background:#FDF9F3"></span>Warm Cream</td><td class="code">#FDF9F3</td><td>خلفية الشاشة</td></tr>
+  <tr><td><span class="sw" style="background:#C8A24A"></span>Champagne Gold</td><td class="code">#C8A24A</td><td>الـeyebrows، النجوم، اللمسات الذهبية</td></tr>
+  <tr><td><span class="sw" style="background:#FFEFD3"></span>Gold soft</td><td class="code">#FFEFD3</td><td>خلفيات ناعمة للشرائح</td></tr>
+  <tr><td><span class="sw" style="background:#FFD577"></span>Gold container</td><td class="code">#FFD577</td><td>بادجات وهايلايت</td></tr>
+  <tr><td><span class="sw" style="background:#5D411F"></span>Dark Umber</td><td class="code">#5D411F</td><td>أكسنت ثانوي (الأيقونات الصغيرة والأعداد)</td></tr>
+  <tr><td><span class="sw" style="background:#1B6B45"></span>Success</td><td class="code">#1B6B45</td><td>حالات النجاح</td></tr>
+  <tr><td><span class="sw" style="background:#BA1A1A"></span>Error</td><td class="code">#BA1A1A</td><td>حالة الخطأ</td></tr>
+  <tr><td><span class="sw" style="background:#C5C6CE"></span>Border</td><td class="code">#C5C6CE</td><td>حدود ١px</td></tr>
+  <tr><td>Surfaces</td><td class="code">#FFFFFF · #F7F3ED · #F1EDE7 · #EBE8E2</td><td>الكروت والبلوكات الهادية</td></tr>
+  <tr><td>Text</td><td class="code">#1C1C18 / #44474D</td><td>نص أساسي / ثانوي</td></tr>
+  <tr><td>حواف</td><td class="code">12 / 16 / 20 / pill</td><td>كروت، بانرات، سيرش، شرائح</td></tr>
+  <tr><td>مسافات</td><td class="code">4px grid · 16px margin · 68px nav</td><td>الشبكة والهوامش والتاب بار</td></tr>
+</table>
+<h3>الخطوط</h3>
+<ul>
+  <li><b>Playfair Display</b> للعناوين (٢٨ / ٢٤ / ٢٠) — العنوان الرئيسي والأقسام وأسماء البراندات.</li>
+  <li><b>Afacad Flux</b> للنصوص والأزرار والأسعار والتابات (١٢ – ١٦).</li>
+  <li>الخطان متحمّلان جوه المشروع في <span dir="ltr">assets/fonts/</span> مع ملفات رخصة OFL، مش من الإنترنت وقت التشغيل.</li>
+</ul>
+<div class="box">ملاحظة: وصف الطلب كان بيقول «Bronze / Olive Gold» للون الثانوي، لكن التوكنز الرسمية بتقول Champagne Gold <span dir="ltr">#C8A24A</span>. التزمت بالملف لأنه المصدر، والفرق موضّح هنا صريح.</div>
+
+<h2>٣. اللي اتغير في واجهة الأقسام</h2>
+<ul>
+  <li><b>هيدر</b>: اسم البراند <span dir="ltr">LUXECART</span> بحروف Playfair متباعدة ونقطة ذهبية، وأيقونة بحث وسلة.</li>
+  <li><b>عنوان</b>: «Categories» بخط Playfair كبير، وتحته «Browse the catalog by department».</li>
+  <li><b>سيرش فعّال</b>: خانة pill بخلفية بيضاء وحد رفيع. بيدوّر في أسماء الأقسام محليًا، وبيبعت <span dir="ltr">/products/search</span> للمنتجات، مع debounce ٣٥٠ مللي ومن غير طلب لكل حرف، وفيه زرار مسح.</li>
+  <li><b>بانر</b> كحلي «Explore all products» بيفتح الكتالوج كله.</li>
+  <li><b>الأقسام الخمسة</b>: Fashion &amp; Leather، Timepieces &amp; Eyewear، Audio &amp; Tech، Beauty &amp; Skincare، Home &amp; Lifestyle — كارت لكل قسم فيه صورة منتج حقيقية من الكتالوج، عنوان، وصف سطرين، وعدد المنتجات الحقيقي (٣٣ / ١٦ / ٣٨ / ١٣ / ٦٧ في اللقطة).</li>
+  <li><b>Featured Houses</b>: شريط أفقي فيه Meridian Horology وAtelier Milano بتصميم تحريري فوق صورة كحلية، وتحته سطر بيوضّح إنهم بيوت خيالية من التصميم مش براندات في الكتالوج.</li>
+  <li><b>All Categories</b>: كل الأقسام الـ٢٤ اللي راجعة من الـAPI كشرائح بأيقونة وعدد، فمفيش قسم مخفي بسبب التجميع.</li>
+  <li><b>شاشة المنتجات</b>: نفس الهوية، شرائح أقسام، وكروت منتجات بأسعار ونسب خصم ونجوم دهبية.</li>
+  <li><b>التاب بار</b>: أربع تابات (Home / Categories / Cart / Profile) بارتفاع ٦٨px ومؤشر pill كحلي، وبيبني على نفس اللي اتفق عليه للفريق.</li>
+</ul>
+<figure><img src="file:///downloads/shots/luxe-01-categories.png"><figcaption>شاشة الأقسام — الهيدر والسيرش والبانر وأول الأقسام</figcaption></figure>
+<figure><img src="file:///downloads/shots/luxe-02-featured.png"><figcaption>Featured Houses — تصميم تحريري مع توضيح إنها مش براندات حقيقية</figcaption></figure>
+<figure><img src="file:///downloads/shots/luxe-02-search.png"><figcaption>السيرش: ١١ منتج لـ«watch» + الأقسام المطابقة بأعدادها</figcaption></figure>
+<figure><img src="file:///downloads/shots/luxe-03-department.png"><figcaption>قسم Fashion &amp; Leather — شرائح الأقسام ومنتجات حقيقية</figcaption></figure>
+<figure><img src="file:///downloads/shots/luxe-03-search-empty.png"><figcaption>حالة «مفيش نتايج» في السيرش</figcaption></figure>
+<figure><img src="file:///downloads/shots/luxe-04-error.png"><figcaption>حالة الخطأ — الرد الحقيقي عند قطع الاتصال بالـAPI</figcaption></figure>
+
+<h2>٤. الملفات اللي اتعدلت</h2>
+<table>
+  <tr><th style="width:52%">الملف</th><th>التغيير</th></tr>
+  <tr><td class="code">core/theme/app_colors.dart</td><td>اتكتب من جديد بتوكنز LuxeCart + مقاسات الحواف والمسافات</td></tr>
+  <tr><td class="code">core/theme/app_typography.dart</td><td>جديد — سكيل الخطوط (Playfair + Afacad Flux)</td></tr>
+  <tr><td class="code">core/theme/app_theme.dart</td><td>اتكتب من جديد: أزرار pill كحلية، حقول pill، تاب بار، شرائح</td></tr>
+  <tr><td class="code">core/constants/api_constants.dart</td><td>ضفت <span dir="ltr">/products/search</span></td></tr>
+  <tr><td class="code">core/widgets/app_loader.dart · empty_view · error_view · star_rating</td><td>إعادة تلوين على الهوية الجديدة</td></tr>
+  <tr><td class="code">data/models/category_index.dart</td><td>جديد — أغلفة وأعداد المنتجات الحقيقية في طلب واحد</td></tr>
+  <tr><td class="code">data/models/department.dart</td><td>جديد — الأقسام الخمسة + خريطة الـslugs + forCategory</td></tr>
+  <tr><td class="code">data/datasources/categories_remote_datasource.dart</td><td>fetchCategoryIndex بدل fetchCategoryCovers + searchProducts</td></tr>
+  <tr><td class="code">data/repositories/categories_repository.dart</td><td>نفس التوقيعات الجديدة على مستوى الريبو</td></tr>
+  <tr><td class="code">cubit/categories_cubit.dart · categories_state.dart</td><td>الحالة بقت شايلة CategoryIndex بدل الخرايط المنفصلة</td></tr>
+  <tr><td class="code">cubit/category_search_cubit.dart · category_search_state.dart</td><td>جديد — سيرش مع حماية من الردود القديمة</td></tr>
+  <tr><td class="code">cubit/category_products_cubit.dart · state</td><td>ضفت loadDepartment بطلب واحد لكل قسم</td></tr>
+  <tr><td class="code">presentation/screens/categories_screen.dart</td><td>اتكتبت من جديد على التصميم الجديد</td></tr>
+  <tr><td class="code">presentation/screens/category_products_screen.dart</td><td>إعادة تنسيق + دعم الأقسام</td></tr>
+  <tr><td class="code">widgets/department_card · featured_houses · luxe_search_field · section_header</td><td>ملفات جديدة</td></tr>
+  <tr><td class="code">widgets/product_card · category_chips · explore_all_banner · app_bottom_nav · category_style</td><td>إعادة تنسيق على التوكنز</td></tr>
+  <tr><td class="code">presentation/widgets/category_card.dart</td><td>اتشال — الكارت القديم لكل قسم استبدله كارت القسم + شرائح «كل الأقسام»</td></tr>
+  <tr><td class="code">lib/app.dart · lib/main.dart</td><td>اسم التطبيق LuxeCart + توفير cubit السيرش</td></tr>
+  <tr><td class="code">pubspec.yaml</td><td>خطوط Playfair وAfacad Flux</td></tr>
+  <tr><td class="code">README.md</td><td>اتكتب من جديد: تشغيل، دمج، توكنز، حدود</td></tr>
+  <tr><td class="code">assets/fonts/* · docs/design/* · docs/screenshots/*</td><td>خطوط + رخص + ملف الستيتش + اللقطات</td></tr>
+  <tr><td class="code">test/*.dart</td><td>تحديث الاختبارات + ملف اختبار جديد للأقسام</td></tr>
+</table>
+<p><b>اللي مالمستهوش خالص:</b> <span dir="ltr">auth_app</span> بتاع Member 1، ولا أي ملف من أعضاء الفريق.</p>
+
+<h2>٥. الميزات اللي اتحفظت</h2>
+<ul>
+  <li>نفس المعمارية: core / features/categories / data / cubit / presentation، وRepository pattern، وRemote data source، وAPI client.</li>
+  <li>نفس الـAPI: <span dir="ltr">/products/categories</span> · <span dir="ltr">/products/category/{slug}</span> · <span dir="ltr">/products?limit=0</span>.</li>
+  <li>قائمة الأقسام، ومنتجات كل قسم، والتبديل بين الأقسام، و«Explore All Products»، والحالات الأربعة، وزرار «Try again» اللي بيعيد نفس الطلب.</li>
+  <li>حماية الردود القديمة عند التبديل السريع بين الأقسام (زي ما كانت، واتطبقت على السيرش كمان).</li>
+</ul>
+
+<h2>٦. نتايج التشغيل</h2>
+<table>
+  <tr><th style="width:30%">الأمر</th><th style="width:26%">النتيجة</th><th>التفاصيل</th></tr>
+  <tr><td class="code">flutter pub get</td><td class="ok">نجح</td><td>flutter_bloc 9.1.4 + http 1.7.0 + cupertino_icons</td></tr>
+  <tr><td class="code">flutter analyze</td><td class="ok">No issues found</td><td>صفر أخطاء وصفر تحذيرات</td></tr>
+  <tr><td class="code">flutter test</td><td class="ok">44/44 نجحت</td><td>٥ ملفات اختبار: models · datasource · cubits · departments · screens</td></tr>
+  <tr><td class="code">flutter build web --release</td><td class="ok">Built build/web</td><td>٥٤ ثانية — واللقطات كلها من النسخة دي</td></tr>
+  <tr><td class="code">flutter build apk</td><td>ما اتعملش</td><td>محتاج Android SDK كامل، ومش متاح هنا</td></tr>
+</table>
+<div class="box">كل اللقطات في التقرير متاخدة من نفس النسخة اللي اتبنت بعد آخر تعديل، مش من نسخة قديمة.</div>
+
+<h2>٧. اللي لسه موجود أو ناقص</h2>
+<ul>
+  <li>الريبو لسه مفيهوش هوم Member 2، فمقارنة «الشكل مع الهوم» اتعملت على أساس هوية التصميم الرسمية، ومش على كود هوم مش موجود.</li>
+  <li>ملفات <span dir="ltr">components/*.html</span> اللي الستيتش بيشاور عليها مش جوه الـzip، فالتفاصيل الدقيقة للكومبوننتس مبنية على جدول التوكنز.</li>
+  <li>كروت المنتجات عرض بس — شاشة تفاصيل المنتج لـMember 4.</li>
+  <li>تابات Home / Cart / Profile في النسخة المستقلة بتقول «تاب لعضو تاني» بدل ما تتظاهر إنها شغالة.</li>
+  <li>مفيش تسليم على Drive، ومفيش push على أي ريموت — الفرع جاهز محليًا باسم <span dir="ltr">feature/categories</span>.</li>
+</ul>
+
+<h2>٨. خطوات الدمج في مشروع الفريق</h2>
+<ol>
+  <li>انسخ مجلد <span dir="ltr">lib/features/categories</span> زي ما هو، واندمج <span dir="ltr">lib/core</span> (شبكة، أخطاء، ثوابت، أدوات، widgets، ثيم) من غير ما تطمس حاجة موجودة.</li>
+  <li>انسخ <span dir="ltr">test/*</span> و<span dir="ltr">assets/fonts</span>، وضيف بلوك الخطوط في <span dir="ltr">pubspec.yaml</span>.</li>
+  <li>سجّل <span dir="ltr">CategoriesRepository</span> و<span dir="ltr">CategoriesCubit</span> و<span dir="ltr">CategorySearchCubit</span> في مكان بناء الاعتماديات عند Member 1.</li>
+  <li>خلّي راوت تاب الأقسام يفتح <span dir="ltr">CategoriesScreen()</span>.</li>
+  <li>لو التطبيق عنده bottom navigation مشترك، امسح سطر <span dir="ltr">bottomNavigationBar: const AppBottomNav()</span> من <span dir="ltr">categories_screen.dart</span>.</li>
+  <li>متنسخش <span dir="ltr">main.dart</span> ولا <span dir="ltr">app.dart</span> جوه المشروع الكبير، ومتلمسش <span dir="ltr">auth_app</span>.</li>
+</ol>
+<pre>git checkout -b feature/categories
+git add lib/features/categories lib/core test assets pubspec.yaml README.md
+git commit -m "feat(categories): LuxeCart departments, search, editorial layout"
+git push -u origin feature/categories</pre>
+
+</body>
+</html>
