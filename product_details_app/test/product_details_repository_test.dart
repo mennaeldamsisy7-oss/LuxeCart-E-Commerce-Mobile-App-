@@ -6,10 +6,9 @@ import 'package:product_details_app/features/product_details/data/datasources/pr
 import 'package:product_details_app/features/product_details/data/repositories/product_details_repository.dart';
 
 class _StubApiClient extends ApiClient {
-  _StubApiClient({this.response, this.error});
+  _StubApiClient({this.response});
 
   final dynamic response;
-  final Object? error;
   String? lastPath;
   Map<String, dynamic>? lastQueryParameters;
 
@@ -21,7 +20,6 @@ class _StubApiClient extends ApiClient {
   }) async {
     lastPath = path;
     lastQueryParameters = queryParameters;
-    if (error != null) throw error!;
     return response;
   }
 }

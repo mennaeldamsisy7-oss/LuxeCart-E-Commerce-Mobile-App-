@@ -68,6 +68,8 @@ class ApiClient {
       case DioExceptionType.badCertificate:
       case DioExceptionType.unknown:
         return ApiException.unknown();
+      default:
+        return ApiException.unknown();
     }
   }
 
